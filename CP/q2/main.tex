@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\title{CP Quiz 2}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{}
+None
+
+\section{}
+Let A be the event of an email being a spam, and B be the event that an email
+is flagged as a spam. Using Bayes' theorem, we get
+\begin{align}
+	P(A|B) &= \frac{P(B|A)P(A)}{P(B)} \\
+	       &= \frac{P(B|A)P(A)}{P(B \cap A)+P(B \cap A')} \\
+	       &= \frac{P(B|A)P(A)}{P(B|A)P(A)+P(B|A')P(A')} \\
+	       &= \frac{0.95 \times 0.6}{0.95 \times 0.6 + 0.02 \times 0.4} \\
+	       &\approx 0.986
+\end{align}
+
+So, given that an email is flagged as spam, the probability of it being an
+actual spam is 0.986.
+
+
+\end{document}
