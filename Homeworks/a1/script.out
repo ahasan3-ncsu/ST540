@@ -1,0 +1,24 @@
+                  Means Standard deviations
+Gorgosaurus     563.000            397.2430
+Albertosaurus   849.860            486.2409
+Daspletosaurus 1268.333            682.6466
+Tyrannosaurus  2929.414           1958.0373
+
+Call:
+lm(formula = log(jar$Mass) ~ log(jar$Age))
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.8279 -0.3692 -0.1350  0.4475  0.8437 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    2.2946     0.4206   5.456 3.50e-05 ***
+log(jar$Age)   1.7538     0.1598  10.977 2.09e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.5199 on 18 degrees of freedom
+Multiple R-squared:   0.87,	Adjusted R-squared:  0.8628 
+F-statistic: 120.5 on 1 and 18 DF,  p-value: 2.09e-09
+

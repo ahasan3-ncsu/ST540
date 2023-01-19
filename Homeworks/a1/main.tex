@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{Homework 1}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\lstinputlisting[language=R, caption=R script.]{script.R}
+
+\lstinputlisting[caption=R script output.]{script.out}
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=1,height=8cm]{Rplots.pdf}
+		\caption{}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=2,height=8cm]{Rplots.pdf}
+		\caption{}
+	\end{subfigure}
+	\caption{(a) Age vs Mass for each taxon and (b) linear fit of log(Mass)
+	on log(Age).}
+	\label{fig:res}
+\end{figure}
+
+The slope of the linear fit is 1.7538. So, there is a positive correlation
+between log(Mass) and log(Age). The slope is nonzero at a significance level of
+0.001. The $R^2$ value of this fit is 0.87.
+
+
+\end{document}
