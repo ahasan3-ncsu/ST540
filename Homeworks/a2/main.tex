@@ -1,0 +1,160 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, amssymb}
+\usepackage{placeins}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{Homework 2}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+
+\section{Joint PMF (Ch. 1, Pr. 4)}
+\subsection{(a)}
+\begin{align}
+	p_1(x_1) &= \sum_{x_2} p(x_1, x_2) \\
+	p_1(0) &= \sum_{x_2} p(0, x_2) = 0.15 + 0.15 = 0.3 \\
+	p_1(1) &= \sum_{x_2} p(1, x_2) = 0.15 + 0.2 = 0.35 \\
+	p_1(2) &= \sum_{x_2} p(2, x_2) = 0.15 + 0.2 = 0.35
+\end{align}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|lll}
+$x_1$    & 0   & 1    & 2    \\
+\hline
+$p_1(x_1)$ & 0.3 & 0.35 & 0.35
+\end{tabular}
+\end{table}
+
+\subsection{(b)}
+\begin{align}
+	p_2(x_2) &= \sum_{x_1} p(x_1, x_2) \\
+	p_2(0) &= \sum_{x_1} p(x_1, 0) = 0.15 + 0.15 + 0.15 = 0.45 \\
+	p_2(1) &= \sum_{x_1} p(x_1, 1) = 0.15 + 0.2 + 0.2 = 0.55
+\end{align}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|ll}
+$x_2$    & 0   & 1   \\
+\hline
+$p_2(x_2)$ & 0.45 & 0.55
+\end{tabular}
+\end{table}
+
+\subsection{(c)}
+\begin{align}
+	p_{1|2}(x_1|x_2) &= \frac{p(x_1, x_2)}{p_2(x_2)}
+\end{align}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l|lll}
+$x_1$    & 0   & 1    & 2    \\
+\hline
+$p_{1|2}(x_1|0)$ & 1/3 & 1/3 & 1/3 \\
+$p_{1|2}(x_1|1)$ & 0.273 & 0.364 & 0.364
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{(d)}
+\begin{align}
+	p_{2|1}(x_2|x_1) &= \frac{p(x_1, x_2)}{p_1(x_1)}
+\end{align}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|ll}
+$x_2$    & 0   & 1   \\
+\hline
+$p_{2|1}(x_2|0)$ & 1/2 & 1/2 \\
+$p_{2|1}(x_2|1)$ & 0.43 & 0.57 \\
+$p_{2|1}(x_2|2)$ & 0.43 & 0.57
+\end{tabular}
+\end{table}
+
+\subsection{(e)}
+$X_1$ and $X_2$ are not independent. Knowledge of $X_2$ changes the probability
+distribution of $X_1$ as apparent from the marginal and conditional
+distribution tables and vice versa.
+
+
+\section{Bivariate PDF (Ch. 1, Pr. 6)}
+\subsection{(a)}
+\begin{align}
+	f(x_1, x_2) &= \frac{1}{2\pi} (1 + x_1^2 + x_2^2)^{-3/2} \\
+	f_2(x_2) &= \int_{x_1} f(x_1, x_2) dx_1 \\
+		 &= \frac{1}{\pi (x_2^2+1)} \\
+	f_{1|2}(x_1|x_2) &= \frac{f(x_1, x_2)}{f_2(x_2)} \\
+			 &= \frac{1}{2} (x_2^2+1) (1 + x_1^2 + x_2^2)^{-3/2}
+\end{align}
+
+The plots of the conditional distributions are shown in Figure \ref{fig:biv}.
+Notice that $f_{1|2}$ is an even function with respect to $x_2$. So, the
+distributions for $x_2 = k$ and $x_2 = -k$ are the same.
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics{bivariate.pdf}
+	\caption{Conditional distributions of $X_1 | X_2$.}
+	\label{fig:biv}
+\end{figure}
+
+\subsection{(b)}
+$X_1$ and $X_2$ are uncorrelated since $Cov(X_1, X_2) = \int_{x_2} \int_{x_1}
+(x_1 - \mu_1) (x_2 - \mu_2) f(x_1, x_2) dx_1 dx_2 = 0$. Here, $\mu_1$ and
+$\mu_2$ are zero, $f(x_1, x_2)$ is even, and $x_1 x_2$ is odd. Hence, the
+integral over the whole support equals zero.
+
+\subsection{(c)}
+$X_1$ and $X_2$ are not independent since the knowledge of $X_2$ changes the
+conditional distribution of $X_1 | X_2$. Another way to see the dependence is
+to notice the irremovable $x_2$ in the expression of $f_{1|2}$.
+
+
+\section{Spell Checker (Ch. 1, Pr. 9)}
+
+
+\section{Vaccination}
+Here, $P(Vax) = 0.7, P(Novax) = 0.3$, and $P(H | Novax) = 5 P(H | Vax)$. Therefore, the probability that a person is vaccinated given they are hospitalized is
+\begin{align}
+	P(Vax | H)
+	&= \frac{P(H | Vax)P(Vax)}{P(H)} \\
+	&= \frac{P(H | Vax)P(Vax)}{P(H | Novax)P(Novax) + P(H | Vax)P(Vax)} \\
+	&= \frac{P(H | Vax) 0.7}{5 P(H | Vax) 0.3 + P(H | Vax) 0.7} \\
+	&= \frac{P(H | Vax) 0.7}{P(H | Vax) 2.2} \\
+	&= \frac{0.7}{2.2} \\
+	&\approx 0.318
+\end{align}
+
+
+\end{document}
