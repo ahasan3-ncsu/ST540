@@ -1,0 +1,182 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, amssymb}
+\usepackage{placeins, booktabs}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{Homework 3}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+
+\section{Bivariate Normal}
+\lstinputlisting[language=R, caption=R script for problem 1.]{p1.R}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=1,height=10cm]{p1.pdf}
+	\caption{Scatter plot of the data points.}
+	\label{fig:p1a}
+\end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=2,height=10cm]{p1.pdf}
+	\caption{Prior and posterior distribution of $\rho$.}
+	\label{fig:p1b}
+\end{figure}
+
+
+\FloatBarrier
+\section{NDVI}
+\lstinputlisting[language=R, caption=R script for problem 2.]{p2.R}
+
+\subsection{(a)}
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=1,height=10cm]{p2.pdf}
+	\caption{PDF of NDVI of forested and deforested pixels, and the
+	marginal distribution of NDVI.}
+	\label{fig:p2a}
+\end{figure}
+
+\FloatBarrier
+\subsection{(b)}
+Using Bayes' theorem, we can express the probability that a pixel is deforested
+given its NDVI value in the following way.
+\begin{align}
+	P(def | NDVI) &= \frac{f(NDVI | def)\pi(def)}{m(NDVI)}
+\end{align}
+where,
+\begin{align}
+	f(NDVI | def) &= Beta(10, 15) \\
+	\pi(def) &= 0.1 \\
+	m(NDVI) &= 0.9 * Beta(25, 10) + 0.1 * Beta(10, 15)
+\end{align}
+The probability that a pixel is deforested given its NDVI value is plotted
+against NDVI in Figure \ref{fig:p2b}.
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=2,height=10cm]{p2.pdf}
+	\caption{Probability that a pixel is deforested given its NDVI value.}
+	\label{fig:p2b}
+\end{figure}
+
+\FloatBarrier
+\subsection{(c)}
+The range of NDVI that will lead to a pixel being classified as deforested is
+$[0, 0.46]$. This is based on 90\% certainty that the pixel is deforested. The
+range is better visualized in Figure \ref{fig:p2b}.
+
+
+\FloatBarrier
+\section{Clutch free throws}
+\lstinputlisting[language=R, caption=R script for problem 3.]{p3.R}
+
+\subsection{(a)}
+Bayes' theorem will be applied. The prior will be a uniform distribution
+(Beta(1,1)), and the likelihood will be a binomial distribution. Therefore, we
+will get a beta posterior distribution (Beta(A, B)). If there are Y successes
+in n trials, the parameters will be A=Y+1 and B=n-Y+1.
+
+\subsection{(b)}
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=1,height=10cm]{p3.pdf}
+	\caption{Posterior densities.}
+	\label{fig:p3}
+\end{figure}
+
+\FloatBarrier
+\subsection{(c)}
+The posterior summaries are given in Table \ref{tab:post}.
+
+\begin{table}[ht]
+\caption{Posterior summaries}
+\label{tab:post}
+\centering
+\begin{tabular}{lllll}
+\toprule
+& Mean & Median & Lower bound & Upper bound \\
+\midrule
+& 0.8434560 & 0.8471422 & 0.7557660 & 0.9156623 \\
+& 0.7558922 & 0.7543189 & 0.6625065 & 0.8327883 \\
+& 0.8608460 & 0.8652532 & 0.7684737 & 0.9336259 \\
+& 0.6868188 & 0.6859271 & 0.5346837 & 0.8142710 \\
+& 0.8928766 & 0.8972081 & 0.8209403 & 0.9498226 \\
+& 0.8919698 & 0.9021872 & 0.7571017 & 0.9764725 \\
+& 0.6765844 & 0.6771455 & 0.5291394 & 0.8043320 \\
+& 0.7971993 & 0.7999885 & 0.7059140 & 0.8759195 \\
+& 0.7363375 & 0.7349227 & 0.6099716 & 0.8386204 \\
+& 0.7816080 & 0.7882150 & 0.5656821 & 0.9318923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{(d)}
+Only James Harden's clutch percentage is significantly different than overall
+percentage according to the 95\% credible interval depicted in Table
+\ref{tab:post}.
+
+\subsection{(e)}
+A prior of Beta(2,2) is used to check sensitivity. The result is shown in
+Figure \ref{fig:p3alt}. We can say that a small change in the prior will not
+lead to a significant change in the posteriors.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=2,height=10cm]{p3.pdf}
+	\caption{Posterior densities with a Beta(2,2) prior.}
+	\label{fig:p3alt}
+\end{figure}
+
+
+\FloatBarrier
+\section{Mr. October}
+A prior distribution of Gamma(a=0.1, b=0.1) is assumed. The likelihood of home
+runs is a Poisson distribution. The posterior is then given by Gamma(A, B),
+where A=a+Y and B=b+N.
+\lstinputlisting[language=R, caption=R script for problem 4.]{p4.R}
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[height=10cm]{p4.pdf}
+	\caption{Posteriors for regular season and world series.}
+	\label{fig:p4}
+\end{figure}
+
+The 95\% credible intervals for the regular season and the world series are
+(0.1835200, 0.2164991) and (0.1794943, 0.6352783), respectively. These
+intervals overlap. Thus, there is not sufficient evidence to claim that the
+performance is better in the world series.
+
+
+\end{document}
