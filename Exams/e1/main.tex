@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx, subcaption}
+\usepackage{xcolor, listings, placeins}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+
+\title{ST 540 Exam 1}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+\section{A/B testing}
+\subsection{a}
+We will assume a prior of the form $\pi(\theta) \sim Beta(a,b)$ for the
+retention probability. The likelihood of retaining users is then a binomial
+distribution ($f(Y|\theta) \sim Binom(n,\theta)$). A beta-binomial model can
+then be used to get a posterior distribution of the form $p(\theta | Y) \sim
+Beta(a+Y, b+n-Y)$. In this work, an uninformative/flat prior will be used by
+setting $a=b=1$ (which is a uniform distribution in the domain [0,1]).
+
+\subsection{b}
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=1,height=5cm]{p1.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=2,height=5cm]{p1.pdf}
+	\end{subfigure}
+
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=3,height=5cm]{p1.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=4,height=5cm]{p1.pdf}
+	\end{subfigure}
+	\caption{
+		(a) Posterior distributions of $\theta_1$ and $\theta_2$. (b)
+		Probability distribution of $\theta_1 - \theta_2$. (c)
+		Posteriors for various priors for level 30 and (d) level 40.
+	}
+	\label{fig:p1}
+\end{figure}
+
+The difference between the posteriors is that they have peaks at different
+values (at 0.448 for level 30 and at 0.442 for level 40). Even the shapes of
+the peaks are the same. [N.B. The whole support is not shown in Figure
+\ref{fig:p1}(a) to better depict the useful part.]
+
+\FloatBarrier
+\subsection{c}
+Monte Carlo sampling is performed to get the posterior probability that each
+level is optimal. The histogram of the samples from $\theta_1 - \theta_2$ is
+shown in Figure \ref{fig:p1}(b). From this sampling, it is found that the
+probability of level 30 being optimal is $0.96229$ and the probability of level
+40 being optimal is $0.03771$.
+
+\subsection{d}
+The prior sensitivity analysis is shown in Figures \ref{fig:p1}(c,d). Five
+different priors are tested for both levels. It can be observed that the
+posteriors are insensitive to the priors. This is expected since the number
+of tested users is large.
+
+
+\FloatBarrier
+\section{Bayesian bandit}
+\subsection{a}
+\lstinputlisting[language=R, firstline=3, lastline=8, caption=Function for
+Thompson sampling.]{p2.R}
+
+\subsection{b}
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=1,height=7cm]{p2.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\caption{}
+		\includegraphics[page=2,height=7cm]{p2.pdf}
+	\end{subfigure}
+	\caption{
+		(a) Cumulative proportion of days for each level. (b) Posterior
+		means of $\theta_1$ and $\theta_2$.
+	}
+	\label{fig:p2}
+\end{figure}
+
+\subsection{c}
+
+
+\end{document}
