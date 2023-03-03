@@ -247,16 +247,31 @@ peaks.
 \section{NBA free throw}
 
 \subsection{(a)}
+Overall proportion has to be between 0 and 1. Beta distribution's support is
+[0, 1]. That is why Beta is a reasonable prior for $\theta_i$.
 
 \subsection{(b)}
+All the priors are hinged at $q_i$ (mean). So, there has to be another
+parameter that can change the shape of the priors. $m$ plays that role.
 
 \subsection{(c)}
+The full conditional posterior for $\theta_1$ is
+\begin{align}
+	p(\theta_1 | \bm{\theta}_{\sim i}, \bm{Y})
+	&\propto f(Y_1 | \theta_1) \pi(\theta_1 | m) \pi(m) \\
+	&\propto \text{Binom}(n_1, \theta_1) \text{Beta}(\exp(m)q_1,
+	\exp(m)(1-q_1)) \\
+	&\propto \text{Beta}(\exp(m)q_1 + Y_1, \exp(m)(1-q_1) + n_1 - Y_1)
+\end{align}
 
 \subsection{(d)}
+Not done yet.
 
 \subsection{(e)}
+Not done yet.
 
 \subsection{(f)}
+Not done yet.
 
 
 \end{document}
