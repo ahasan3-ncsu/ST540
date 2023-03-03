@@ -1,0 +1,109 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor, listings}
+\usepackage{graphicx, subcaption}
+\usepackage{amsmath, amssymb}
+\usepackage{placeins, booktabs}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+\title{Homework 4}
+\author{ATM Jahid Hasan}
+
+\begin{document}
+\maketitle
+
+
+\section{Various methods}
+
+\subsection{(a)}
+\begin{itemize}
+	\item Sometimes, summarizing the full posterior is difficult and
+		unnecessary. A single point estimate, such as maximum a
+		posteriori (MAP), might be a sufficient summary in these cases.
+	\item MAP only provides the mode of the posterior. All other
+		information about the posterior distribution cannot be
+		conveyed.
+\end{itemize}
+
+\subsection{(b)}
+\begin{itemize}
+	\item Numerical integration is easy and straightforward to implement.
+	\item However, it does not scale well with the number of parameters.
+\end{itemize}
+
+\subsection{(c)}
+\begin{itemize}
+	\item Bayesian central limit theorem (CLT) uses differentiation, and it
+		is easier to compute than numerical integration.
+	\item The Bayesian CLT approximation might not be accurate for small or
+		even moderate sample sizes.
+\end{itemize}
+
+\subsection{(d)}
+\begin{itemize}
+	\item Gibbs sampling provides a way to sample a desired joint posterior
+		of $\theta$ using only univariate conditional distributions.
+	\item Gibbs sampling requires the full conditional distribution of one
+		parameter conditional on all other parameters. But it is not
+		always possible to specify a conditionally conjugate prior.
+\end{itemize}
+
+\subsection{(e)}
+\begin{itemize}
+	\item Metropolis-Hastings (MH) sampling replaces draws from the exact
+		full conditional distribution with a draw from a candidate
+		distribution. Therefore, it can be used even when it is not
+		possible to specify full conditional distributions.
+	\item MH sampling requires tuning of the candidate distribution for
+		each parameter.
+\end{itemize}
+
+
+\section{Gibbs sampling}
+
+\subsection{(a)}
+
+\subsection{(b)}
+
+\subsection{(c)}
+
+
+\section{NBA free throw}
+
+\subsection{(a)}
+
+\subsection{(b)}
+
+\subsection{(c)}
+
+\subsection{(d)}
+
+\subsection{(e)}
+
+\subsection{(f)}
+
+
+\end{document}
