@@ -92,6 +92,10 @@ estimate the shift in the mean. It is assumed that the deviation remained the
 same.
 
 \subsection{(b)}
+The full conditional posterior distributions are provided below. Usual
+notations are used along with $\bar{Y}_n = \sum_{i=1}^n Y_i = \sum_n Y_i$ and
+$\bar{Y}_m = \sum_{i=n+1}^{n+m} Y_i = \sum_m Y_i$.
+
 \begin{align}
 	%%%%%%%%%%%
 	% mu
@@ -126,15 +130,15 @@ same.
 	&\propto
 	\exp \bigg[
 		-\frac{1}{2} \Big[
-			\Big(\frac{m+n}{\sigma^2}+\frac{1}{100^2}\Big)\mu^2 +
+			\Big(\frac{n+m}{\sigma^2}+\frac{1}{100^2}\Big)\mu^2 +
 			\Big( \frac{-2n\bar{Y}_n+2m\delta-2m\bar{Y}_m}
 			{\sigma^2} \Big)\mu
 		\Big]
 	\bigg] \\
 	\mu | \delta, \sigma^2, \bm{Y} &\sim
 	\text{Normal} \bigg(
-		\frac{n\bar{Y}_n+m\bar{Y}_m-m\delta}{(m+n)+(\sigma/100)^2},
-		\frac{100\sigma}{\sqrt{100^2 (m+n)+\sigma^2}}
+		\frac{n\bar{Y}_n+m\bar{Y}_m-m\delta}{(n+m)+(\sigma/100)^2},
+		\frac{100\sigma}{\sqrt{100^2 (n+m)+\sigma^2}}
 	\bigg) \\
 	%%%%%%%%%%%
 	% delta
@@ -211,7 +215,33 @@ same.
 	\bigg)
 \end{align}
 
+\clearpage
 \subsection{(c)}
+\lstinputlisting[language=R, caption=R script for problem 2.]{p2.R}
+
+\lstinputlisting[language=R, caption=R script output.]{p2.out}
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.33\textwidth}
+		\centering
+		\includegraphics[page=1,height=5cm]{p2.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\centering
+		\includegraphics[page=2,height=5cm]{p2.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.33\textwidth}
+		\centering
+		\includegraphics[page=3,height=5cm]{p2.pdf}
+	\end{subfigure}
+	\caption{Marginal posterior density for $\mu, \delta$, and $\sigma^2$.}
+	\label{fig:p2}
+\end{figure}
+
+I was able to recover true values reasonably well. It is to be noted that the
+simulated dataset have slightly different means and standard deviations than
+the assigned values. This also explains the slight shift in the posterior
+peaks.
 
 
 \section{NBA free throw}
