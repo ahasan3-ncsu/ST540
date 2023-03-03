@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{xcolor, listings}
 \usepackage{graphicx, subcaption}
-\usepackage{amsmath, amssymb}
+\usepackage{amsmath, bm}
 \usepackage{placeins, booktabs}
 
 \definecolor{codegreen}{rgb}{0,0.6,0}
@@ -85,8 +85,131 @@
 \section{Gibbs sampling}
 
 \subsection{(a)}
+The price of an egg before and after the advent of avian flu. Before the spread
+of avian flu, there were n samples to estimate the mean and the deviation of
+the price. After the appearance of the flu, there were m more samples to
+estimate the shift in the mean. It is assumed that the deviation remained the
+same.
 
 \subsection{(b)}
+\begin{align}
+	%%%%%%%%%%%
+	% mu
+	%%%%%%%%%%%
+	p(\mu | \delta, \sigma^2, \bm{Y})
+	&\propto f(\bm{Y} | \mu, \delta, \sigma^2) \pi(\mu) \\
+	&\propto
+	\bigg[
+		\prod_{i=1}^{n} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[-\frac{1}{2} \Big(\frac{Y_i-\mu}{\sigma}\Big)^2\Big]
+	\bigg]
+	\bigg[
+		\prod_{i=n+1}^{n+m} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[
+		-\frac{1}{2} \Big(\frac{Y_i-\mu-\delta}{\sigma}\Big)^2\Big]
+	\bigg] \\
+	& \qquad
+		\frac{1}{100\sqrt{2\pi}} \exp \Big[ -\frac{1}{2}
+		\Big(\frac{\mu}{100}\Big)^2\Big] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2\sigma^2} \sum_n (Y_i - \mu)^2
+		-\frac{1}{2\sigma^2} \sum_m (Y_i - \mu - \delta)^2
+		-\frac{1}{2 \cdot 100^2} \mu^2
+	\bigg] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2\sigma^2}
+		(-2n\mu\bar{Y}_n+n\mu^2-2m\mu\bar{Y_m}+2m\mu\delta+m\mu^2)
+		-\frac{1}{2 \cdot 100^2} \mu^2
+	\bigg] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2} \Big[
+			\Big(\frac{m+n}{\sigma^2}+\frac{1}{100^2}\Big)\mu^2 +
+			\Big( \frac{-2n\bar{Y}_n+2m\delta-2m\bar{Y}_m}
+			{\sigma^2} \Big)\mu
+		\Big]
+	\bigg] \\
+	\mu | \delta, \sigma^2, \bm{Y} &\sim
+	\text{Normal} \bigg(
+		\frac{n\bar{Y}_n+m\bar{Y}_m-m\delta}{(m+n)+(\sigma/100)^2},
+		\frac{100\sigma}{\sqrt{100^2 (m+n)+\sigma^2}}
+	\bigg) \\
+	%%%%%%%%%%%
+	% delta
+	%%%%%%%%%%%
+	p(\delta | \mu, \sigma^2, \bm{Y})
+	&\propto f(\bm{Y} | \mu, \delta, \sigma^2) \pi(\delta) \\
+	&\propto
+	\bigg[
+		\prod_{i=1}^{n} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[-\frac{1}{2} \Big(\frac{Y_i-\mu}{\sigma}\Big)^2\Big]
+	\bigg]
+	\bigg[
+		\prod_{i=n+1}^{n+m} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[
+		-\frac{1}{2} \Big(\frac{Y_i-\mu-\delta}{\sigma}\Big)^2\Big]
+	\bigg] \\
+	& \qquad
+		\frac{1}{100\sqrt{2\pi}} \exp \Big[ -\frac{1}{2}
+		\Big(\frac{\delta}{100}\Big)^2\Big] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2\sigma^2} \sum_m (Y_i - \mu - \delta)^2
+		-\frac{1}{2 \cdot 100^2} \delta^2
+	\bigg] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2\sigma^2}
+			(-2m\delta\bar{Y}_m + 2m\mu\delta + m\delta^2)
+		-\frac{1}{2 \cdot 100^2} \delta^2
+	\bigg] \\
+	&\propto
+	\exp \bigg[
+		-\frac{1}{2} \Big[
+			\Big(\frac{m}{\sigma^2}+\frac{1}{100^2}\Big)\delta^2
+			+ \Big( \frac{2m\mu-2m\bar{Y}_m}{\sigma^2}\Big)\delta
+		\Big]
+	\bigg] \\
+	\delta | \mu, \sigma^2, \bm{Y} &\sim
+	\text{Normal} \bigg(
+		\frac{m\bar{Y}_m-m\mu}{m+(\sigma/100)^2},
+		\frac{100\sigma}{\sqrt{100^2 m+\sigma^2}}
+	\bigg) \\
+	%%%%%%%%%%%
+	% sigma^2
+	%%%%%%%%%%%
+	p(\sigma^2 | \mu, \delta, \bm{Y})
+	&\propto f(\bm{Y} | \mu, \delta, \sigma^2) \pi(\sigma^2) \\
+	&\propto
+	\bigg[
+		\prod_{i=1}^{n} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[-\frac{1}{2} \Big(\frac{Y_i-\mu}{\sigma}\Big)^2\Big]
+	\bigg]
+	\bigg[
+		\prod_{i=n+1}^{n+m} \frac{1}{\sigma\sqrt{2\pi}}
+		\exp \Big[
+		-\frac{1}{2} \Big(\frac{Y_i-\mu-\delta}{\sigma}\Big)^2\Big]
+	\bigg] \\
+	& \qquad \frac{0.01^{0.01}}{\Gamma(0.01)}
+		\bigg(\frac{1}{\sigma^2}\bigg)^{0.01+1}
+		\exp \Big[ - \frac{0.01}{\sigma^2} \Big] \\
+	&\propto
+	\bigg(\frac{1}{\sigma^2}\bigg)^{\frac{n}{2}+\frac{m}{2}+0.01+1}
+		\exp \bigg[ -\frac{1}{\sigma^2}
+		\Big[
+			\frac{1}{2} \sum_{i=1}^n (Y_i - \mu)^2 +
+			\frac{1}{2} \sum_{i=n+1}^{n+m} (Y_i-\mu-\delta)^2+
+			0.01
+		\Big]
+		\bigg] \\
+	\sigma^2 | \mu, \delta, \bm{Y} &\sim
+	\text{InvGamma} \bigg(
+		\frac{n+m}{2}+0.01, \frac{1}{2} \sum_{i=1}^n (Y_i - \mu)^2 +
+		\frac{1}{2} \sum_{i=n+1}^{n+m} (Y_i-\mu-\delta)^2 + 0.01
+	\bigg)
+\end{align}
 
 \subsection{(c)}
 
