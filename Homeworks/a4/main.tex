@@ -265,7 +265,45 @@ The full conditional posterior for $\theta_1$ is
 \end{align}
 
 \subsection{(d)}
+The code and the table are provided below.
+
 \lstinputlisting[language=R, caption=R script for problem 3.]{p3.R}
+
+\begin{table}[ht]
+\caption{Posterior means and credible intervals for 11 parameters.}
+\label{tab:post}
+\centering
+\begin{tabular}{lllll}
+\toprule
+param         & post mean & lower bound & upper bound \\
+\midrule
+$\theta_1$    & 0.8440199 & 0.8354580   & 0.8536622 \\
+$\theta_2$    & 0.8451374 & 0.8355914   & 0.8528102 \\
+$\theta_3$    & 0.8792156 & 0.8727613   & 0.8871386 \\
+$\theta_4$    & 0.6735411 & 0.6641355   & 0.6849952 \\
+$\theta_5$    & 0.9080988 & 0.9023182   & 0.9157213 \\
+$\theta_6$    & 0.8972826 & 0.8916674   & 0.9054340 \\
+$\theta_7$    & 0.7687768 & 0.7586535   & 0.7789286 \\
+$\theta_8$    & 0.8002322 & 0.7906207   & 0.8102340 \\
+$\theta_9$    & 0.8008853 & 0.7909326   & 0.8091543 \\
+$\theta_{10}$ & 0.8741323 & 0.8658167   & 0.8823022 \\
+$m$           &  9.985539 &  7.033636   & 12.955588 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=1,height=8cm]{p3.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=2,height=8cm]{p3.pdf}
+	\end{subfigure}
+	\caption{Boxplots of the posterior samples of the parameters.}
+	\label{fig:p3}
+\end{figure}
 
 \subsection{(e)}
 Not done yet.

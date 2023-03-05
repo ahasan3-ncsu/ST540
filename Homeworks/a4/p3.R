@@ -1,19 +1,21 @@
+set.seed(13)
+
 # NBA free throw data
 qs <- c(0.845, 0.847, 0.880, 0.674, 0.909, 0.898, 0.77, 0.801, 0.802, 0.875)
 Ns <- c(75, 95, 63, 39, 83, 26, 41, 82, 54, 16)
 Ys <- c(64, 72, 55, 27, 75, 24, 28, 66, 40, 13)
 
 # iteration params
-burn <- 100
-sim <- 1100
+burn <- 1000
+sim <- 11000
 
 # initial guess
 thetas <- matrix(0, 10, sim)
-m <- rep(0.2, sim)
+m <- rep(0, sim)
 
 lpost <- function(m, theta) {
-	lpri <- dnorm(m, 0, sqrt(2), log=TRUE)
-	llik <- sum(dbeta(theta, exp(m)*theta, exp(m)*(1-theta), log=TRUE))
+	lpri <- dnorm(m, 0, sqrt(10), log=TRUE)
+	llik <- sum(dbeta(theta, exp(m)*qs, exp(m)*(1-qs), log=TRUE))
 	return(lpri + llik)
 }
 
@@ -28,7 +30,7 @@ for (i in 2:sim) {
 	# Metropolis sampling
 	old <- m[i-1]
 	for (k in 1:20) {
-		can <- rnorm(1, old, sqrt(10))
+		can <- rnorm(1, old, 10)
 		lR <- lpost(can, theta) - lpost(old, theta)
 		if (log(runif(1)) < lR) {
 			old <- can
@@ -36,6 +38,10 @@ for (i in 2:sim) {
 	}
 	m[i] <- old
 }
+
+# discard burn-in
+thetas <- thetas[,(burn+1):sim]
+m <- m[(burn+1):sim]
 
 # boxplots
 boxplot(thetas, outline=FALSE, use.cols=FALSE, xlab='Index, i',

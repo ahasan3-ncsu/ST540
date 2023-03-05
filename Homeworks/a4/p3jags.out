@@ -1,0 +1,47 @@
+Compiling model graph
+   Resolving undeclared variables
+   Allocating nodes
+Graph information:
+   Observed stochastic nodes: 10
+   Unobserved stochastic nodes: 11
+   Total graph size: 75
+
+Initializing model
+
+
+Iterations = 2001:12000
+Thinning interval = 1 
+Number of chains = 2 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+            Mean      SD  Naive SE Time-series SE
+m         5.6397 1.40616 0.0099431      0.0564191
+theta[1]  0.8477 0.02171 0.0001535      0.0002399
+theta[2]  0.8192 0.02947 0.0002084      0.0006788
+theta[3]  0.8783 0.02038 0.0001441      0.0002156
+theta[4]  0.6778 0.03214 0.0002273      0.0003476
+theta[5]  0.9075 0.01736 0.0001228      0.0001902
+theta[6]  0.9009 0.02181 0.0001542      0.0002742
+theta[7]  0.7542 0.03183 0.0002250      0.0005526
+theta[8]  0.8016 0.02400 0.0001697      0.0002788
+theta[9]  0.7876 0.02921 0.0002065      0.0004494
+theta[10] 0.8693 0.02646 0.0001871      0.0003928
+
+2. Quantiles for each variable:
+
+            2.5%    25%    50%    75%  97.5%
+m         3.4378 4.6492 5.4613 6.4045 8.9263
+theta[1]  0.8021 0.8360 0.8470 0.8599 0.8934
+theta[2]  0.7471 0.8030 0.8259 0.8414 0.8588
+theta[3]  0.8311 0.8682 0.8796 0.8900 0.9166
+theta[4]  0.6122 0.6611 0.6763 0.6940 0.7493
+theta[5]  0.8666 0.8990 0.9088 0.9176 0.9395
+theta[6]  0.8536 0.8904 0.9004 0.9125 0.9456
+theta[7]  0.6751 0.7395 0.7604 0.7734 0.8046
+theta[8]  0.7497 0.7887 0.8018 0.8151 0.8506
+theta[9]  0.7164 0.7738 0.7932 0.8053 0.8339
+theta[10] 0.8039 0.8584 0.8728 0.8835 0.9149
+
