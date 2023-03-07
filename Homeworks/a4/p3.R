@@ -29,12 +29,10 @@ for (i in 2:sim) {
 
 	# Metropolis sampling
 	old <- m[i-1]
-	for (k in 1:20) {
-		can <- rnorm(1, old, 10)
-		lR <- lpost(can, theta) - lpost(old, theta)
-		if (log(runif(1)) < lR) {
-			old <- can
-		}
+	can <- rnorm(1, old, sqrt(10))
+	lR <- lpost(can, theta) - lpost(old, theta)
+	if (log(runif(1)) < lR) {
+		old <- can
 	}
 	m[i] <- old
 }
