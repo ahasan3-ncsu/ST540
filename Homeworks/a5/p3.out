@@ -1,0 +1,236 @@
+------------------------------
+Effective sizes
+------------------------------
+  beta[1]   beta[2]   beta[3]   beta[4]   beta[5]   beta[6]   beta[7]   beta[8]
+20000.000  7098.799  5169.532  3038.118 16053.016  3317.750  6098.583  4349.591
+  beta[9]  beta[10]  beta[11]  beta[12]  beta[13]  beta[14]
+ 3845.218  1636.848  1486.091  6631.810 12584.675  4431.505
+
+------------------------------
+Gelman diagnostics
+------------------------------
+Potential scale reduction factors:
+
+         Point est. Upper C.I.
+beta[1]           1          1
+beta[2]           1          1
+beta[3]           1          1
+beta[4]           1          1
+beta[5]           1          1
+beta[6]           1          1
+beta[7]           1          1
+beta[8]           1          1
+beta[9]           1          1
+beta[10]          1          1
+beta[11]          1          1
+beta[12]          1          1
+beta[13]          1          1
+beta[14]          1          1
+
+Multivariate psrf
+
+1
+
+------------------------------
+Geweke diagnostics
+------------------------------
+[[1]]
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5
+
+ beta[1]  beta[2]  beta[3]  beta[4]  beta[5]  beta[6]  beta[7]  beta[8]
+ 0.91341 -0.55167 -1.45286 -0.10799  0.26234  0.18698 -0.21299 -0.01849
+ beta[9] beta[10] beta[11] beta[12] beta[13] beta[14]
+ 1.63593 -0.52991  0.75914 -1.64559 -0.57604  0.75097
+
+
+[[2]]
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5
+
+ beta[1]  beta[2]  beta[3]  beta[4]  beta[5]  beta[6]  beta[7]  beta[8]
+-0.86201  0.07923 -1.14466 -1.16221  0.10908  1.46004  1.38239 -1.43011
+ beta[9] beta[10] beta[11] beta[12] beta[13] beta[14]
+ 0.63763 -1.13298  1.13411  0.17138  0.53305  0.77596
+
+
+############################################################
+Summary of BLR model with uninformative Gaussian priors
+############################################################
+
+Iterations = 1001:11000
+Thinning interval = 1
+Number of chains = 2
+Sample size per chain = 10000
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+              Mean     SD Naive SE Time-series SE
+beta[1]  22.532410 0.2116 0.001496       0.001496
+beta[2]  -0.890206 0.2789 0.001972       0.003312
+beta[3]   1.017444 0.3147 0.002226       0.004402
+beta[4]   0.057862 0.4150 0.002934       0.007534
+beta[5]   0.695848 0.2180 0.001542       0.001721
+beta[6]  -1.933194 0.4378 0.003096       0.007601
+beta[7]   2.715698 0.2904 0.002053       0.003724
+beta[8]  -0.008837 0.3642 0.002575       0.005553
+beta[9]  -2.969475 0.4139 0.002927       0.006677
+beta[10]  2.368967 0.5454 0.003856       0.013481
+beta[11] -1.816779 0.5887 0.004163       0.015284
+beta[12] -2.030105 0.2796 0.001977       0.003434
+beta[13]  0.845703 0.2413 0.001706       0.002152
+beta[14] -3.676195 0.3568 0.002523       0.005383
+
+2. Quantiles for each variable:
+
+            2.5%     25%       50%     75%   97.5%
+beta[1]  22.1100 22.3912 22.533434 22.6754 22.9437
+beta[2]  -1.4418 -1.0779 -0.891244 -0.7032 -0.3428
+beta[3]   0.4004  0.8062  1.016332  1.2278  1.6312
+beta[4]  -0.7566 -0.2202  0.056614  0.3385  0.8793
+beta[5]   0.2645  0.5507  0.696566  0.8413  1.1281
+beta[6]  -2.7872 -2.2316 -1.935824 -1.6379 -1.0626
+beta[7]   2.1508  2.5221  2.715030  2.9093  3.2882
+beta[8]  -0.7413 -0.2501 -0.008079  0.2384  0.6941
+beta[9]  -3.7902 -3.2470 -2.968139 -2.6880 -2.1641
+beta[10]  1.3189  1.9986  2.369648  2.7324  3.4607
+beta[11] -3.0194 -2.1985 -1.815886 -1.4228 -0.6913
+beta[12] -2.5803 -2.2188 -2.028370 -1.8382 -1.4857
+beta[13]  0.3720  0.6848  0.843970  1.0103  1.3173
+beta[14] -4.3698 -3.9157 -3.678104 -3.4339 -2.9688
+
+
+############################################################
+Summary of classic least squares analysis using `lm`
+############################################################
+
+Call:
+lm(formula = Y ~ X - 1)
+
+Residuals:
+    Min      1Q  Median      3Q     Max
+-15.595  -2.730  -0.518   1.777  26.199
+
+Coefficients:
+           Estimate Std. Error t value Pr(>|t|)
+Xintercept 22.53281    0.21095 106.814  < 2e-16 ***
+Xcrim      -0.92906    0.28269  -3.287 0.001087 **
+Xzn         1.08264    0.32016   3.382 0.000778 ***
+Xindus      0.14104    0.42188   0.334 0.738288
+Xchas       0.68241    0.21884   3.118 0.001925 **
+Xnox       -2.05875    0.44262  -4.651 4.25e-06 ***
+Xrm         2.67688    0.29364   9.116  < 2e-16 ***
+Xage        0.01949    0.37184   0.052 0.958229
+Xdis       -3.10712    0.41999  -7.398 6.01e-13 ***
+Xrad        2.66485    0.57770   4.613 5.07e-06 ***
+Xtax       -2.07884    0.63379  -3.280 0.001112 **
+Xptratio   -2.06265    0.28323  -7.283 1.31e-12 ***
+Xblack      0.85011    0.24521   3.467 0.000573 ***
+Xlstat     -3.74733    0.36216 -10.347  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 4.745 on 492 degrees of freedom
+Multiple R-squared:  0.963,	Adjusted R-squared:  0.962
+F-statistic: 915.3 on 14 and 492 DF,  p-value: < 2.2e-16
+
+Compiling model graph
+   Resolving undeclared variables
+   Allocating nodes
+Graph information:
+   Observed stochastic nodes: 506
+   Unobserved stochastic nodes: 16
+   Total graph size: 8625
+
+Initializing model
+
+
+############################################################
+Summary of BLR model with double exponential priors
+############################################################
+
+Iterations = 2001:12000
+Thinning interval = 1
+Number of chains = 2
+Sample size per chain = 10000
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+              Mean     SD Naive SE Time-series SE
+beta[1]  22.531879 0.2100 0.001485       0.001476
+beta[2]  -0.860181 0.2838 0.002007       0.004116
+beta[3]   0.977053 0.3226 0.002281       0.005710
+beta[4]  -0.001146 0.3851 0.002723       0.007951
+beta[5]   0.681199 0.2184 0.001544       0.002300
+beta[6]  -1.910774 0.4439 0.003139       0.010123
+beta[7]   2.707324 0.2937 0.002077       0.005118
+beta[8]  -0.007604 0.3466 0.002450       0.006388
+beta[9]  -2.975300 0.4150 0.002934       0.008897
+beta[10]  2.264562 0.5939 0.004200       0.019042
+beta[11] -1.698661 0.6298 0.004453       0.021088
+beta[12] -2.021961 0.2860 0.002022       0.004364
+beta[13]  0.827181 0.2472 0.001748       0.002775
+beta[14] -3.737233 0.3540 0.002503       0.006382
+
+2. Quantiles for each variable:
+
+            2.5%     25%        50%     75%   97.5%
+beta[1]  22.1182 22.3928  2.253e+01 22.6718 22.9414
+beta[2]  -1.4218 -1.0480 -8.613e-01 -0.6724 -0.2946
+beta[3]   0.3324  0.7620  9.775e-01  1.1961  1.6051
+beta[4]  -0.7716 -0.2508  1.207e-05  0.2504  0.7567
+beta[5]   0.2601  0.5334  6.814e-01  0.8298  1.1062
+beta[6]  -2.7757 -2.2146 -1.912e+00 -1.6095 -1.0412
+beta[7]   2.1353  2.5090  2.705e+00  2.9020  3.2973
+beta[8]  -0.6953 -0.2297 -6.308e-03  0.2145  0.6812
+beta[9]  -3.7707 -3.2573 -2.984e+00 -2.7001 -2.1464
+beta[10]  1.1012  1.8650  2.272e+00  2.6632  3.4296
+beta[11] -2.9521 -2.1210 -1.701e+00 -1.2734 -0.4635
+beta[12] -2.5836 -2.2168 -2.019e+00 -1.8286 -1.4715
+beta[13]  0.3436  0.6600  8.240e-01  0.9944  1.3148
+beta[14] -4.4347 -3.9717 -3.739e+00 -3.5024 -3.0381
+
+Compiling model graph
+   Resolving undeclared variables
+   Allocating nodes
+Graph information:
+   Observed stochastic nodes: 500
+   Unobserved stochastic nodes: 22
+   Total graph size: 8626
+
+Initializing model
+
+
+############################################################
+Summary of BLR model for posterior predictive distributions
+############################################################
+
+Iterations = 1001:11000
+Thinning interval = 1
+Number of chains = 2
+Sample size per chain = 10000
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+          Mean    SD Naive SE Time-series SE
+Ypred[1] 20.70 4.737  0.03350        0.03309
+Ypred[2] 23.97 4.766  0.03370        0.03385
+Ypred[3] 22.90 4.856  0.03434        0.03428
+Ypred[4] 28.20 4.832  0.03417        0.03470
+Ypred[5] 26.67 4.781  0.03381        0.03463
+Ypred[6] 22.84 4.834  0.03418        0.03501
+
+2. Quantiles for each variable:
+
+          2.5%   25%   50%   75% 97.5%
+Ypred[1] 11.50 17.54 20.67 23.88 29.96
+Ypred[2] 14.66 20.75 23.94 27.17 33.31
+Ypred[3] 13.26 19.67 22.93 26.16 32.32
+Ypred[4] 18.86 24.91 28.15 31.49 37.79
+Ypred[5] 17.38 23.39 26.65 29.91 36.13
+Ypred[6] 13.41 19.58 22.86 26.12 32.29
