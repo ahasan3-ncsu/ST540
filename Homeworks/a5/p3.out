@@ -131,21 +131,11 @@ Xptratio   -2.06265    0.28323  -7.283 1.31e-12 ***
 Xblack      0.85011    0.24521   3.467 0.000573 ***
 Xlstat     -3.74733    0.36216 -10.347  < 2e-16 ***
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Residual standard error: 4.745 on 492 degrees of freedom
 Multiple R-squared:  0.963,	Adjusted R-squared:  0.962
 F-statistic: 915.3 on 14 and 492 DF,  p-value: < 2.2e-16
-
-Compiling model graph
-   Resolving undeclared variables
-   Allocating nodes
-Graph information:
-   Observed stochastic nodes: 506
-   Unobserved stochastic nodes: 16
-   Total graph size: 8625
-
-Initializing model
 
 
 ############################################################
@@ -193,16 +183,6 @@ beta[11] -2.9521 -2.1210 -1.701e+00 -1.2734 -0.4635
 beta[12] -2.5836 -2.2168 -2.019e+00 -1.8286 -1.4715
 beta[13]  0.3436  0.6600  8.240e-01  0.9944  1.3148
 beta[14] -4.4347 -3.9717 -3.739e+00 -3.5024 -3.0381
-
-Compiling model graph
-   Resolving undeclared variables
-   Allocating nodes
-Graph information:
-   Observed stochastic nodes: 500
-   Unobserved stochastic nodes: 22
-   Total graph size: 8626
-
-Initializing model
 
 
 ############################################################
