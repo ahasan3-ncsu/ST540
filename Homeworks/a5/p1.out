@@ -1,19 +1,8 @@
-Compiling model graph
-   Resolving undeclared variables
-   Allocating nodes
-Graph information:
-   Observed stochastic nodes: 2
-   Unobserved stochastic nodes: 2
-   Total graph size: 11
-
-Initializing model
-
-
 ##############################
 Summary of samples
 ##############################
 
-Iterations = 1001:11000
+Iterations = 2001:12000
 Thinning interval = 1
 Number of chains = 2
 Sample size per chain = 10000
@@ -22,23 +11,23 @@ Sample size per chain = 10000
    plus standard error of the mean:
 
          Mean       SD  Naive SE Time-series SE
-ratio  2.0406 0.626910 4.433e-03      5.937e-03
-theta1 0.1999 0.008379 5.925e-05      7.348e-05
-theta2 0.4072 0.123724 8.749e-04      1.172e-03
+ratio  2.0503 0.635106 0.0044909      6.194e-03
+theta1 0.1999 0.008358 0.0000591      7.375e-05
+theta2 0.4091 0.125491 0.0008874      1.224e-03
 
 2. Quantiles for each variable:
 
          2.5%    25%    50%    75%  97.5%
-ratio  1.0008 1.5916 1.9810 2.4159 3.4513
-theta1 0.1838 0.1942 0.1999 0.2055 0.2166
-theta2 0.2004 0.3183 0.3958 0.4817 0.6819
+ratio  1.0203 1.5949 1.9854 2.4245 3.4900
+theta1 0.1839 0.1942 0.1997 0.2055 0.2165
+theta2 0.2044 0.3194 0.3971 0.4831 0.6924
 
 
 ##############################
 Effective sizes
 ##############################
    ratio   theta1   theta2
-11152.57 13007.41 11139.30
+10556.13 12844.24 10551.39
 
 ##############################
 Gelman diagnostics
@@ -62,8 +51,8 @@ Geweke diagnostics
 Fraction in 1st window = 0.1
 Fraction in 2nd window = 0.5
 
- ratio theta1 theta2
-0.2111 0.2117 0.2431
+  ratio  theta1  theta2
+-0.6185 -0.7951 -0.7016
 
 
 [[2]]
@@ -71,5 +60,5 @@ Fraction in 2nd window = 0.5
 Fraction in 1st window = 0.1
 Fraction in 2nd window = 0.5
 
- ratio theta1 theta2
-0.1433 1.0137 0.2530
+   ratio   theta1   theta2
+-0.05136  1.11333  0.12194

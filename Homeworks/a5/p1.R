@@ -14,6 +14,7 @@ model_string <- textConnection('model {
 
 jar <- list(Y1=563, N1=2820, Y2=10, N2=27)
 model <- jags.model(model_string, data=jar, n.chains=2)
+update(model, 1000)
 
 params <- c('theta1', 'theta2', 'ratio')
 samples <- coda.samples(model, variable.names=params, n.iter=10000)
