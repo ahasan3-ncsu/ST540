@@ -37,47 +37,119 @@
 
 
 \section{Gambia malaria data}
+A logistic regression model of the following form is used to fit the Gambia
+malaria data.
+\begin{align}
+	\text{logit[Prob}(Y_i=1)] = \beta_1 + \sum_{j=2}^6 X_{i,j-1} \beta_j
+\end{align}
+where the five covariates ($X_{i,j-1}$) are age, netuse, treated, green, and
+PCH. No random effects are considered in this model. The chosen summary
+statistics for this model are mean and standard deviation of the response.
+Posterior predictive checks are performed graphically and also with Bayesian
+P-values.
+
+The R code for this problem is listed in Listing 1. The model summary is
+provided in Listing 2. The last line of Listing 2 also provides the Bayesian
+P-values of the summary statistics. Figure \ref{fig:ppd1} depicts the posterior
+predictive distributions of those statistics as well. Since the P-values are
+very close to 0.5, we can say that the logistic regression model fits the
+Gambia data well.
+
 \lstinputlisting[language=R, caption=R script for problem 1.]{p1.R}
 \lstinputlisting[language=R, caption=R script output.]{p1.out}
 
+\begin{figure}[ht]
+	\centering
+	\includegraphics[page=1,width=\textwidth]{p1.pdf}
+	\caption{Chains and densities of the summary statistics and a couple of
+	the regression coefficients.}
+	\label{fig:beta1}
+\end{figure}
 
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=3,height=8cm]{p1.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=4,height=8cm]{p1.pdf}
+	\end{subfigure}
+	\caption{Posterior predictive checks for the logistic regression model
+	fit to the Gambia malaria data.}
+	\label{fig:ppd1}
+\end{figure}
+
+
+\FloatBarrier
 \section{NBA data}
+The NBA dataset has three variables for 10 players ($i=1,2,3,\ldots,10$).
+\begin{enumerate}
+	\item $Y_i$ is the number of clutch free throws made.
+	\item $N_i$ is the number of attempted clutch free throws.
+	\item $q_i$ is the overall proportion of the non-clutch free throws
+		made.
+\end{enumerate}
+The model fitted to this data is as follows.
+\begin{align}
+	Y_i \sim \text{Binom}(N_i, p_i)
+\end{align}
+where $p_i$ is the true probability of making a clutch shot.
+
+A relationship between $p_i$ and $q_i$ needs to be established. The following
+logistic regression model is used for this purpose.
+\begin{align}
+	\text{logit}(p_i) = \beta_1 + \beta_2 \text{logit}(q_i)
+\end{align}
+
+Six summary statistics are chosen to perform posterior predictive checks:
+min(Y), max(Y), max(Y)-min(Y), min(Y/N), max(Y/N), and max(Y/N) - min(Y/N). The
+R code for this model is provided in Listing 3. The model summary is included
+in Listing 4 along with the Bayesian P-values for the summary statistics.
+Figure \ref{fig:ppd2} shows the posterior predictive distributions for those
+statistics and the corresponding observed values. None of the P-values are near
+0 or 1. Therefore, we can say that the model fits the data well.
+
 \lstinputlisting[language=R, caption=R script for problem 2.]{p2.R}
 \lstinputlisting[language=R, caption=R script output.]{p2.out}
 
 \begin{figure}[ht]
-	\begin{subfigure}{\textwidth}
+	\centering
+	\includegraphics[page=1,width=\textwidth]{p2.pdf}
+	\caption{Chains and densities of the regression coefficients.}
+	\label{fig:beta2}
+\end{figure}
+
+\begin{figure}[ht]
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[page=1,height=12cm]{p2.pdf}
+		\includegraphics[page=2,height=7.2cm]{p2.pdf}
+	\end{subfigure}
+	\begin{subfigure}{0.49\textwidth}
+		\centering
+		\includegraphics[page=3,height=7.2cm]{p2.pdf}
 	\end{subfigure}
 
-	\begin{subfigure}{0.33\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[page=2,height=5cm]{p2.pdf}
+		\includegraphics[page=4,height=7.2cm]{p2.pdf}
 	\end{subfigure}
-	\begin{subfigure}{0.33\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[page=3,height=5cm]{p2.pdf}
-	\end{subfigure}
-	\begin{subfigure}{0.33\textwidth}
-		\centering
-		\includegraphics[page=4,height=5cm]{p2.pdf}
+		\includegraphics[page=5,height=7.2cm]{p2.pdf}
 	\end{subfigure}
 
-	\begin{subfigure}{0.33\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[page=5,height=5cm]{p2.pdf}
+		\includegraphics[page=6,height=7.2cm]{p2.pdf}
 	\end{subfigure}
-	\begin{subfigure}{0.33\textwidth}
+	\begin{subfigure}{0.49\textwidth}
 		\centering
-		\includegraphics[page=6,height=5cm]{p2.pdf}
+		\includegraphics[page=7,height=7.2cm]{p2.pdf}
 	\end{subfigure}
-	\begin{subfigure}{0.33\textwidth}
-		\centering
-		\includegraphics[page=7,height=5cm]{p2.pdf}
-	\end{subfigure}
-	\caption{}
-	\label{fig:p2}
+	\caption{Posterior predictive checks for the logistic regression model
+	fit to the NBA data.}
+	\label{fig:ppd2}
 \end{figure}
 
 
