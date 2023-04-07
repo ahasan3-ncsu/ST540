@@ -42,7 +42,7 @@ samples <- coda.samples(model, variable.names=params, n.iter=20000)
 D <- samples[[1]]
 
 summary(samples)
-plot(samples)
+plot(samples[][,7:8])
 
 # Compute the test stats for the data
 rate <- Ys/Ns
@@ -52,15 +52,15 @@ Dnames <- c("Min Y", "Max Y", "Range Y", "Min rate", "Max rate", "Range rate")
 
 # Compute the test stats for the models
 pval <- rep(0,6)
-names(pval)<-Dnames
+names(pval) <- Dnames
 
-for(j in 1:6){
-	plot(density(D[,j]),xlim=range(c(D0[j],D[,j])),
-	     xlab="D",ylab="Posterior probability", main=Dnames[j])
-	abline(v=D0[j],col=2)
-	legend("topleft",c("Model","Data"),lty=1,col=1:2,bty="n")
-
-	pval[j] <- mean(D[,j]>D0[j])
+for (j in 1:6) {
+	pval[j] <- mean(D[,j] > D0[j])
+	plot(density(D[,j], adjust=5), xlim=range(c(D0[j], D[,j])),
+	     xlab="D", ylab="Posterior probability",
+	     main=paste0(Dnames[j],', Bayesian P-value: ',pval[j]))
+	abline(v=D0[j], col=2)
+	legend("topleft", c("Model","Data"), lty=1, col=1:2, bty="n")
 }
 
 pval
