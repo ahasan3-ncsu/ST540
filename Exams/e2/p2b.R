@@ -2,7 +2,9 @@ library(rjags)
 set.seed(13)
 
 baz <- read.csv('paleo_dat.csv')
-ages <- unique(baz$Paleocoordinate.Age)
+ageName <- unique(baz$Paleocoordinate.Age)
+era <- as.numeric(as.factor(baz$Paleocoordinate.Age))
+ageNumb <- unique(era)
 
 # quantitative data
 foo <- baz[!is.na(baz$Temperature.C),]
@@ -16,7 +18,6 @@ n1 <- length(x)
 egg <- baz[is.na(baz$Temperature.C),]
 era_c <- as.numeric(as.factor(egg$Paleocoordinate.Age))
 
-y_c <- egg$Temperature.C
 x_c <- egg$Paleo.Lat
 n2 <- length(x_c)
 
@@ -25,7 +26,7 @@ mlo <- egg$Min.Temp
 mhi <- egg$Max.Temp
 lim <- data.frame(mlo, mhi)
 
-jar <- list(y=y, x=x, era=era, y_c=y_c, x_c=x_c, era_c=era_c, I=I, lim=lim,
+jar <- list(y=y, x=x, era=era, x_c=x_c, era_c=era_c, I=I, lim=lim,
 	    n1=n1, n2=n2, N=9)
 
 model_2 <- textConnection('model {
@@ -63,14 +64,31 @@ model2 <- jags.model(model_2, data=jar, n.chains=2)
 update(model2, 1000)
 samples2 <- coda.samples(model2, variable.names=c('a','b','c','fitted','tau'),n.iter=2000)
 
+ESS <- effectiveSize(samples2)
+ESS[which.min(ESS)]
+ESS[which.max(ESS)]
+
+dic2 <- dic.samples(model2, n.iter=2000)
+dic2
+
 bar <- summary(samples2)
 
-fit2 <- bar$quantiles[28:(28+180),3]
-lo2 <- bar$quantiles[28:(28+180),1]
-hi2 <- bar$quantiles[28:(28+180),5]
+for (i in 1:9) {
+	ii <- ageNumb[i]
+	fit2 <- bar$quantiles[(28+181*(ii-1)):(28+181*(ii-1)+180),3]
+	lo2 <- bar$quantiles[(28+181*(ii-1)):(28+181*(ii-1)+180),1]
+	hi2 <- bar$quantiles[(28+181*(ii-1)):(28+181*(ii-1)+180),5]
 
-fooMa <- subset(foo, Paleocoordinate.Age=='Albian')
-plot(fooMa$Paleo.Lat, fooMa$Temperature.C, xlim=c(-90,90))
-lines(-90:90, fit2, lty=1)
-lines(-90:90, lo2, lty=2)
-lines(-90:90, hi2, lty=2)
+	fooMa <- subset(foo, Paleocoordinate.Age==ageName[i])
+	plot(fooMa$Paleo.Lat, fooMa$Temperature.C, xlim=c(-90,90),
+	     xlab='Paleo latitude', ylab='MAT (C)', main=ageName[i])
+
+	lines(-90:90, fit2, lty=1)
+	lines(-90:90, lo2, lty=2)
+	lines(-90:90, hi2, lty=2)
+
+	if (i == 1) {
+		legend('topright', c('Data', 'Post mean', '95% interval'),
+		       pch=c(1,NA,NA), lty=c(NA,1,2))
+	}
+}
