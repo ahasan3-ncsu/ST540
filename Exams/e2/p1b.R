@@ -3,13 +3,13 @@ set.seed(13)
 
 baz <- read.csv('paleo_dat.csv')
 ageName <- unique(baz$Paleocoordinate.Age)
-era <- as.numeric(as.factor(baz$Paleocoordinate.Age))
-ageNumb <- unique(era)
+ageNumb <- unique(as.numeric(as.factor(baz$Paleocoordinate.Age)))
 
 foo <- baz[!is.na(baz$Temperature.C),]
 y <- foo$Temperature.C
 x <- foo$Paleo.Lat
-n <- length(y)
+n <- length(x)
+era <- as.numeric(as.factor(foo$Paleocoordinate.Age))
 jar <- list(y=y, x=x, era=era, n=n, N=9)
 
 model_2 <- textConnection('model {
@@ -49,6 +49,7 @@ dic2 <- dic.samples(model2, n.iter=2000)
 dic2
 
 bar <- summary(samples2)
+write.table(bar$quantiles, file='bar.txt')
 
 for (i in 1:9) {
 	ii <- ageNumb[i]

@@ -3,8 +3,7 @@ set.seed(13)
 
 baz <- read.csv('paleo_dat.csv')
 ageName <- unique(baz$Paleocoordinate.Age)
-era <- as.numeric(as.factor(baz$Paleocoordinate.Age))
-ageNumb <- unique(era)
+ageNumb <- unique(as.numeric(as.factor(baz$Paleocoordinate.Age)))
 
 # quantitative data
 foo <- baz[!is.na(baz$Temperature.C),]
@@ -65,10 +64,8 @@ ESS <- effectiveSize(samples1)
 ESS[which.min(ESS)]
 ESS[which.max(ESS)]
 
-dic2 <- dic.samples(model1, n.iter=2000)
-dic2
-
 bar <- summary(samples1)
+write.table(bar$quantiles, file='bar.txt')
 
 for (i in 1:9) {
 	ii <- ageNumb[i]
