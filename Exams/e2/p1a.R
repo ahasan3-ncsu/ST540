@@ -36,17 +36,11 @@ model_1 <- textConnection('model {
 
 model1 <- jags.model(model_1, data=jar, n.chains=2)
 update(model1, 1000)
-samples1 <- coda.samples(model1, variable.names=c('a','b','c','fitted','tau'),n.iter=2000)
-
-ESS <- effectiveSize(samples1)
-ESS[which.min(ESS)]
-ESS[which.max(ESS)]
-
-dic1 <- dic.samples(model1, n.iter=2000)
+samples1 <- coda.samples(model1, variable.names=c('a','b','c','fitted','tau'),n.iter=10000)
+dic1 <- dic.samples(model1, n.iter=10000)
 dic1
 
 bar <- summary(samples1)
-write.table(bar$quantiles, file='bar.txt')
 
 for (i in 1:9) {
 	ii <- ageNumb[i]

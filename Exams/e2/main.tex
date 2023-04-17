@@ -1,7 +1,8 @@
 \documentclass{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.8in]{geometry}
 \usepackage{graphicx, subcaption}
 \usepackage{xcolor, listings, placeins}
+\usepackage{indentfirst}
 
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
@@ -33,10 +34,35 @@
 \date{}
 
 \begin{document}
-\maketitle
-
+%\maketitle
+\section*{ST 540 Exam 2 - ATM Jahid Hasan}
 
 \section{Quantitative data only}
+\textbf{(a)} The statistical model $Y_i \sim \mathcal{N}(\alpha_j + \beta_j
+X_i + \gamma_j X_i^2, \sigma_j^2)$ with $\alpha_j, \beta_j, \gamma_j
+\sim \mathcal{N}(0, 1000)$ and $\sigma_j \sim InvGamma(0.1$, $0.1)$ is a good
+choice for this analysis because MAT has a parabolic shape with respect to
+latitude (-90 to 90). The parameters $\alpha_j, \beta_j, \gamma_j, \sigma_j$
+will account for differences across time slices.
+
+\textbf{(b)} For regression coefficients, three models are considered: (i)
+$\alpha_j \sim \mathcal{N}(0, 1000)$, (ii) $\alpha_j \sim \mathcal{N}(0,
+\sigma_a^2); \sigma_a \sim InvGamma(0.1, 0.1)$, and (iii) $\alpha_j \sim
+\mathcal{N}(\mu_a, \sigma_a^2); \mu_a \sim \mathcal{N}(0, 1000); \sigma_a^2
+\sim InvGamma(0.1, 0.1)$. All three models perform better when unpooled error
+variance $\sigma_j^2$ is used ($DIC_{pooled} - DIC_{unpooled} \approx 700$).
+With unpooled variance, all three models for regression coefficients give
+similar DIC. Model (i) is chosen since it does not impose similarity on
+$\alpha_j$ across time slices. [$\alpha_j$ is used to represent all regression
+coefficients $\alpha_j, \beta_j, \gamma_j$.]
+
+\textbf{(c)} The convergence of the MCMC algorithm is verified using effective
+sample size (ESS), autocorrelation plots, Gelman, Geweke diagnostics. The
+minimum ESS is 1137. The plots show low autocorrelation. The Gelman diagnostic
+is 1 for all the parameters, and the absolute value of all the Geweke
+diagnostic is less than 2.
+
+\textbf{(d)} The model fits the data well. I do not see any lack of fit.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.33\textwidth}
@@ -78,12 +104,29 @@
 		\includegraphics[page=9,height=5cm]{fig1a.pdf}
 	\end{subfigure}
 	\caption{
+		Mean annual temperature (MAT) against Paleo latitude along with
+		the predictions from the statistical model fit to the
+		quantitative data only.
 	}
 	\label{fig:p1}
 \end{figure}
 
+\textbf{(e)} The estimated curves $g_1(X),\dots,g_9(X)$ with uncertainty
+intervals are displayed in Figure \ref{fig:p1}.
+
+\textbf{(f)} Yes, MAT changes across time slices. To justify that,
+$mean_{X_i}$(MAT) of the Turonian era is compared to that of all other eras. It
+is found that the probability of $mean_{X_i}$(MAT) of the Turonian era being
+larger than that of Aptian, Albian, and Coniacian-Santonian eras is more than
+97.5\%.
+
 
 \section{Mixed data}
+\textbf{(a)} The model for the mixed data is the same as 1(a) with the
+exception of an \textit{a posteriori} restriction that $Y_i$ must lie in the
+interval $(l_i, u_i)$ is imposed. In the case of censored data, $Y_i$ not an
+observation, but rather a latent variable. To achieve this, \texttt{dinterval}
+distribution is used in JAGS along with \texttt{dnorm}.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.33\textwidth}
@@ -125,9 +168,39 @@
 		\includegraphics[page=9,height=5cm]{fig2a.pdf}
 	\end{subfigure}
 	\caption{
+		Statistical model predictions when fit to the mixed data.
 	}
 	\label{fig:p2}
 \end{figure}
+
+\textbf{(b)} The estimated curves $g_1(X),\dots,g_9(X)$ with uncertainty
+intervals are displayed in Figure \ref{fig:p2}.
+
+\textbf{(c)} The censored data makes the posterior variances smaller. So, our
+estimates of the MAT has become more precise. It might seem the intervals are
+covering less proportion of the data. However, the censored interval data is
+not shown in the plots. The censored data also makes the predictions at the
+regions having less or nonexistent quantitative data better. Overall, the
+interval data improves the analysis.
+
+
+\clearpage
+\section{Codes}
+
+\lstinputlisting[language=R, caption=Code for the selected method for the
+quantitative data.]{p1a.R}
+
+\clearpage
+\lstinputlisting[language=R, caption=Other JAGS models.]{p1others.R}
+
+\lstinputlisting[language=R, firstline=30, caption=Code snippet for MCMC
+diagnostics.]{p1aDiag.R}
+
+\clearpage
+\lstinputlisting[language=R, lastline=61, caption=Code for the mixed
+data.]{p2a.R}
+
+\textbf{N.B.} Listings 2-4 are abridged to save space and avoid redundancy.
 
 
 \end{document}
