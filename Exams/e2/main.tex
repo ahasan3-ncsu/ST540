@@ -126,7 +126,9 @@ larger than that of Aptian, Albian, and Coniacian-Santonian eras is more than
 exception of an \textit{a posteriori} restriction that $Y_i$ must lie in the
 interval $(l_i, u_i)$ is imposed. In the case of censored data, $Y_i$ not an
 observation, but rather a latent variable. To achieve this, \texttt{dinterval}
-distribution is used in JAGS along with \texttt{dnorm}.
+distribution is used in JAGS along with \texttt{dnorm}. This is a good choice
+because the interval data is censored, not truncated. Quantitative observations
+can fall outside the interval observations for a given paleo latitude.
 
 \begin{figure}[ht]
 	\begin{subfigure}{0.33\textwidth}
@@ -190,13 +192,14 @@ interval data improves the analysis.
 \lstinputlisting[language=R, caption=Code for the selected method for the
 quantitative data.]{p1a.R}
 
-\clearpage
 \lstinputlisting[language=R, caption=Other JAGS models.]{p1others.R}
 
 \lstinputlisting[language=R, firstline=30, caption=Code snippet for MCMC
 diagnostics.]{p1aDiag.R}
 
-\clearpage
+\lstinputlisting[language=R, firstline=28, lastline=37, caption=Code snippet
+for the posterior of the difference of mean(MAT) across time slices.]{p1mat.R}
+
 \lstinputlisting[language=R, lastline=61, caption=Code for the mixed
 data.]{p2a.R}
 

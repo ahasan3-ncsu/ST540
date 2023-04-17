@@ -1,0 +1,53 @@
+baz <- read.csv('paleo_dat.csv')
+foo <- baz[!is.na(baz$Temperature.C),]
+
+egg <- baz[is.na(baz$Temperature.C),]
+fooma <- subset(foo, Paleocoordinate.Age=='Berriasian-Valanginian')
+eggma <- subset(egg, Paleocoordinate.Age=='Berriasian-Valanginian')
+plot(fooma$Paleo.Lat, fooma$Temperature.C)
+points(eggma$Paleo.Lat, eggma$Min.Temp, pch=2)
+points(eggma$Paleo.Lat, eggma$Max.Temp, pch=3)
+
+[1]  7.679617 19.398320 31.137713
+[2]  9.889399 21.927846 33.971449
+[3]  6.121023 15.496703 24.846498
+[4]  9.173278 16.218236 23.260690
+[5] 12.12140  23.24992  34.37799
+[6] 19.84862  26.20236  32.56055
+[7] 13.42657  21.36899  29.31217
+[8]  8.598899 20.102901 31.659182
+[9]  6.923771 15.819651 24.728450
+
+for (i in 1:9) {
+	ii <- ageNumb[i]
+	fit1 <- bar$statistics[(28+181*(ii-1)):(28+181*(ii-1)+180),1]
+	lo1 <- bar$statistics[(28+181*(ii-1)):(28+181*(ii-1)+180),2]
+	print(c(mean(fit1), mean(lo1)))
+}
+
+[1] 19.400506  5.987464
+[2] 21.929902  6.150169
+[3] 15.494304  4.777837
+[4] 16.217823  3.601204
+[5] 23.253300  5.684944
+[6] 26.204500  3.243732
+[7] 21.37329  4.05327
+[8] 20.111000  5.888889
+[9] 15.818960  4.542868
+
+for (i in 1:9) {
+	ii <- ageNumb[i]
+	fit1 <- bar$statistics[(28+181*(ii-1)):(28+181*(ii-1)+180),1]
+	print(c(mean(fit1), sd(fit1)))
+}
+
+[1] 19.40051 12.32484
+[2] 21.929902  3.120416
+[3] 15.49430 18.70963
+[4] 16.217823  8.569711
+[5] 23.253300  7.159426
+[6] 26.204500  6.561946
+[7] 21.373292  7.674093
+[8] 20.111000  1.302477
+[9] 15.818960  2.950854
+
